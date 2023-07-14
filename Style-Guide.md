@@ -28,11 +28,11 @@ For example:
 # ✏️ Naming
 
 # 💻️ TypeScript/Frontend
-- Arrow functions should only be used when actually anonymous: avoid `const Fn = () => {...}` (needs to be removed from existing components)
+Arrow functions should only be used when actually anonymous: avoid `const Fn = () => {...}` (needs to be removed from existing components)
 
 ## 🏛️ Components
-- Use proper HTML elements where applicable, e.g. `<ul>` and `<li>` and `<dialog>`.
-- Components names follow no set convention but should aim to be consistent with similar components / surrounding files, etc.
+- Use proper HTML elements where applicable, e.g. `<ul>` and `<li>` and `<dialog>`. Try to avoid using `<div>` everywhere. This will help with [SEO](https://en.wikipedia.org/wiki/Search_engine_optimization)
+- Component names follow no set convention but should aim to be consistent with similar components / surrounding files, etc.
 
 ### 🗺️ File path
 The components folder contains components used within route pages. When used within one route solely, they should be present within a folder named after the respective route (e.g. `components/routes/home/calendar.tsx`.
@@ -51,8 +51,8 @@ An example `src/` directory tree:
 
 ## 🎨 CSS/Tailwind
 - When passing a `className`  to a defined component, it should apply only to the outermost element and not contradict any other styles.
-- A set `width`, `height`, and `display: block` should be present on an element containing children passed in through props - this means children can be laid out by replacing the children passed with a <div className="w-full h-full some-other-style"> without resulting in unexpected behaviour, say from using a flexbox or lack of.
-- Properties that need to be customised on a component without being the outermost element or which cannot be done by passing in a modified `children` should be set as specific props (e.g. `colour?: string`). 
+- A set `width`, `height`, and `block` should be present on an element containing children passed in through props. For example, you can wrap the children with `<div className="w-full h-full some-other-style">{children}</div>` to avoid unexpected behaviour in the children.
+- Properties that need to be customised on a component without being the outermost element or which cannot be done by passing in a modified `children` should be set as specific props (e.g. `colour?: string`).
 ```tsx
 return <div className={className}> // only if necessary, no other styles here, try not to use divs
     {someReactNode}
@@ -62,12 +62,24 @@ return <div className={className}> // only if necessary, no other styles here, t
 
 # 🦀 Rust/Backend
 ## 🚉 Endpoints
-Use one file for each path the api responds to, including all associated types and any required HTTP method functions. These should be placed in the `src/routes/` directory. 
-A path used to send requests to should not include reference to the method (e.g. ~``/api/get_flashcard``~) instead leaving this to the api functions.
-- Types should be suffixed with MethodReq/Resp (e.g. `FlashcardGetReq`).
-- Functions should be prefixed with method (e.g. get_flashcard).
-<br/>
-It's possible this file will get too big - in that case, it should be moved into a folder named after the path, containing one file per method of request handled.
-Shared types can also be placed in `src/types`.
+Use one file for each path the API responds to, including all associated types and all functions for required [HTTP methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods). These should be placed in the `src/routes/` directory.
 
-Documentation should try and refer to CRUD types instead of specific HTTP methods when describing functionality.
+Use the following HTTP methods:
+| Method | Purpose |
+| - | - |
+| `POST` | Create something |
+| `GET` | Read/retrieve something |
+| `PATCH` | Update something |
+| `DELETE` | Delete something |
+
+These are the [CRUD](https://en.wikipedia.org/wiki/Create%2C_read%2C_update_and_delete) operations.
+
+API paths should not specify the action they are going to perform, only the object they are performing it on. The action should be defined via the HTTP method:
+- Avoid using a path such as `/api/get_flashcard`. Here the action is `get`, which can be specified in the HTTP method: `#[get("/api/flashcard")]`.
+- Contrary to the path, function names should be prefixed with HTTP method (e.g. `fn get_flashcard()`, `fn post_flashcard()`). This is because function names need to be unique.
+- Types should be suffixed with `MethodReq/Resp` (e.g. `FlashcardGetReq`).
+
+<br>
+It's possible this file will get too big - in that case, it should be moved into a folder named after the path, containing one file per method of request handled.
+
+Shared types can also be placed in `/src/types`.
