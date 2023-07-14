@@ -74,8 +74,10 @@ Use the following HTTP methods:
 
 These are the [CRUD](https://en.wikipedia.org/wiki/Create%2C_read%2C_update_and_delete) operations.
 
+All API endpoints should be versioned to ensure we can change the syntax in the future without breaking anything. This should be done by adding a version number in the path e.g. `/api/v1/flashcard`
+
 API paths should not specify the action they are going to perform, only the object they are performing it on. The action should be defined via the HTTP method:
-- Avoid using a path such as `/api/get_flashcard`. Here the action is `get`, which can be specified in the HTTP method: `#[get("/api/flashcard")]`.
+- Avoid using a path such as `/api/v1/get_flashcard`. Here the action is `get`, which can be specified in the HTTP method: `#[get("/api/v1/flashcard")]`.
 - Contrary to the path, function names should be prefixed with HTTP method (e.g. `fn get_flashcard()`, `fn post_flashcard()`). This is because function names need to be unique.
 - Types should be suffixed with `MethodReq/Resp` (e.g. `FlashcardGetReq`).
 
