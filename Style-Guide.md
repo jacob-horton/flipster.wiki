@@ -1,5 +1,5 @@
 # 📄 Git
-## Commits
+## ✈️ Commits
 Title of commits should be prefixed with one of the following:
 
 | Prefix | Meaning |
@@ -10,7 +10,7 @@ Title of commits should be prefixed with one of the following:
 
 If the commit requires it, add a body that provides a brief explanation. The more important and thought out descriptions should be written in PRs, as this will be the bit read in the most detail.
 
-## Pull Requests
+## 🛬 Pull Requests
 Pull request titles should concisely outline the overall purpose of the changes
 The description should use [gitmoji](https://gitmoji.dev/) icons in a list to describe the changes and make it clear where there were fixes, features, dependencies added, etc.
 
@@ -34,7 +34,7 @@ For example:
 - Use proper HTML elements where applicable, e.g. `<ul>` and `<li>` and `<dialog>`.
 - Components names follow no set convention but should aim to be consistent with similar components / surrounding files, etc.
 
-### File path
+### 🗺️ File path
 The components folder contains components used within route pages. When used within one route solely, they should be present within a folder named after the respective route (e.g. `components/routes/home/calendar.tsx`.
 An example `src/` directory tree:
 ```
@@ -61,7 +61,7 @@ return <div className={className}> // only if necessary, no other styles here, t
 ```
 
 # 🦀 Rust/Backend
-## Endpoints
+## 🚉 Endpoints
 Use one file for each path the api responds to, including all associated types and any required HTTP method functions. These should be placed in the `src/routes/` directory. 
 A path used to send requests to should not include reference to the method (e.g. ~``/api/get_flashcard``~) instead leaving this to the api functions.
 - Types should be suffixed with MethodReq/Resp (e.g. `FlashcardGetReq`).
