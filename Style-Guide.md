@@ -37,6 +37,7 @@ For example:
 
 # 💻️ TypeScript/Frontend
 Arrow functions should only be used when actually anonymous: avoid `const Fn = () => {...}` (needs to be removed from existing components)
+
 Prefer using `function name() { ... }`
 
 ## 🏛️ Components
