@@ -4,9 +4,9 @@ Title of commits should be prefixed with one of the following:
 
 | Prefix | Meaning |
 | - | - |
-| `feat` | Added a feature |
-| `fix` | Fixed something |
-| `chore` | Any other work e.g. refactoring |
+| `feat: ` | Added a feature |
+| `fix: ` | Fixed something |
+| `chore:` | Any other work e.g. refactoring |
 
 If the commit requires it, add a body that provides a brief explanation. The more important and thought out descriptions should be written in PRs, as this will be the bit read in the most detail.
 
