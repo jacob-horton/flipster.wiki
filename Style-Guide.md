@@ -15,6 +15,9 @@ For example:
 > 
 > More detail about the commit if necessary
 
+## 🌳 Branches
+Branches should be named with kebab case e.g. `add-flashcard-page`
+
 ## 🛬 Pull Requests
 Pull request titles should concisely outline the overall purpose of the changes
 The description should use [gitmoji](https://gitmoji.dev/) icons in a list to describe the changes and make it clear where there were fixes, features, dependencies added, etc.
