@@ -10,6 +10,11 @@ Title of commits should be prefixed with one of the following:
 
 If the commit requires it, add a body that provides a brief explanation. The more important and thought out descriptions should be written in PRs, as this will be the bit read in the most detail.
 
+For example:
+> **feat: add flashcards**
+> 
+> More detail about the commit if necessary
+
 ## 🛬 Pull Requests
 Pull request titles should concisely outline the overall purpose of the changes
 The description should use [gitmoji](https://gitmoji.dev/) icons in a list to describe the changes and make it clear where there were fixes, features, dependencies added, etc.
