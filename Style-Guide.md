@@ -37,6 +37,7 @@ For example:
 
 # 💻️ TypeScript/Frontend
 Arrow functions should only be used when actually anonymous: avoid `const Fn = () => {...}` (needs to be removed from existing components)
+Prefer using `function name() { ... }`
 
 ## 🏛️ Components
 - Use proper HTML elements where applicable, e.g. `<ul>` and `<li>` and `<dialog>`. Try to avoid using `<div>` everywhere. This will help with [SEO](https://en.wikipedia.org/wiki/Search_engine_optimization)
