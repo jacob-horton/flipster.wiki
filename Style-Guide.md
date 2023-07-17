@@ -36,9 +36,17 @@ For example:
 # ✏️ Naming
 
 # 💻️ TypeScript/Frontend
-Arrow functions should only be used when actually anonymous: avoid `const Fn = () => {...}` (needs to be removed from existing components)
+Arrow functions should only be used when actually anonymous: avoid `const Fn = () => {...}` (needs to be removed from existing components). Prefer using a standard function declaration:
+```tsx
+interface MyProps {
+    key: string
+}
 
-Prefer using `function name() { ... }`
+// being the default export is conventional and is necessary for NextJS pages
+export default function MyComponent({ key }: MyProps) {
+    // code...
+}
+```
 
 ## 🏛️ Components
 - Use proper HTML elements where applicable, e.g. `<ul>` and `<li>` and `<dialog>`. Try to avoid using `<div>` everywhere. This will help with [SEO](https://en.wikipedia.org/wiki/Search_engine_optimization)
