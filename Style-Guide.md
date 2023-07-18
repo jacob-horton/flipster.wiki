@@ -6,7 +6,12 @@ Title of commits should be prefixed with one of the following:
 | - | - |
 | `feat: ` | Added a feature |
 | `fix: ` | Fixed something |
-| `chore:` | Any other work e.g. refactoring |
+| `docs: ` | Documentation changes |
+| `style: ` | Change formatting e.g. whitespace, no functionality change |
+| `refactor: ` | Code change that doesn't fix bug or add feature |
+| `test: ` | Working on tests |
+| `perf: ` | Working on performance |
+| `chore: ` | Anything else that was just grunt work |
 
 If the commit requires it, add a body that provides a brief explanation. The more important and thought out descriptions should be written in PRs, as this will be the bit read in the most detail.
 
@@ -16,7 +21,18 @@ For example:
 > More detail about the commit if necessary
 
 ## 🌳 Branches
-Branches should be named with kebab case e.g. `add-flashcard-page`
+Branches should be prefixed with one of the following:
+
+| Prefix | Meaning |
+| - | - |
+| `feature/` | New feature added |
+| `bugfix/` | Fixing a bug |
+| `hotfix/` | Emergency bug fix |
+| `test/` | Experimenting outside an issue or ticket |
+
+Branches should be named with kebab case
+
+An example branch name would be `feature/add-flashcard-page`
 
 ## 🛬 Pull Requests
 Pull request titles should concisely outline the overall purpose of the changes
